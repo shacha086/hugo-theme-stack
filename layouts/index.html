@@ -1,12 +1,7 @@
 {{ define "main" }}
+    {{/* Paginate is migrated to partials/data/title.html */}}
     {{ $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
-    {{ $disapprovalTags := .Site.Params.disapproval.tags }}
-    {{ $notHidden := where .Site.RegularPages "Params.hidden" "!=" true }}
-    {{ $notDraft := where .Site.RegularPages "Draft" "!=" true }}
-    {{ $disapproval := where .Site.RegularPages "Params.categories" "intersect" $disapprovalTags }}
-    {{ $notDisapproval := $disapproval | symdiff .Site.RegularPages }}
-    {{ $filtered := ((($pages | intersect $notHidden) | intersect $notDraft) | intersect $notDisapproval) }}
-    {{ $pag := .Paginate (slice $filtered) }}
+    {{ $pag := .Paginate $pages }}
     
     <section class="article-list">
         <span class="pinned">

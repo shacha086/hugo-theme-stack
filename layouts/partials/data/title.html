@@ -12,7 +12,8 @@
     {{ $disapproval := where .Site.RegularPages "Params.categories" "intersect" $disapprovalTags }}
     {{ $notDisapproval := $disapproval | symdiff .Site.RegularPages }}
     {{ $filtered := ((($pages | intersect $notHidden) | intersect $notDraft) | intersect $notDisapproval) }}
-    {{ $pag := .Paginate ($filtered) }}
+    {{ $sorted := sort $filtered "Params.pinned" "desc" }}
+    {{ $pag := .Paginate ($sorted) }}
 
     {{ if .Paginator.HasPrev }}
         <!-- Paginated. Append page number to title -->
